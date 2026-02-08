@@ -1,0 +1,8 @@
+services:
+  searx:
+    image: searx/searx
+    container_name: searx
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./searx:/etc/searx

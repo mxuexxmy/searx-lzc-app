@@ -1,0 +1,22 @@
+lzc-sdk-version: "0.1"
+name: SearX
+package: xyz.mxue.searx
+version: 0.0.1
+description: Searx 是一个免费的元搜索引擎，可在 GNU Affero 通用公共许可证第 3 版下使用，旨在保护其用户的隐私。为此，Searx
+  不会与其收集结果的搜索引擎共享用户的 IP 地址或搜索历史。
+homepage: https://github.com/searx/searx
+author: searx
+application:
+  subdomain: searx
+  background_task: false
+  multi_instance: true
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://searx.xyz.mxue.searx.lzcapp:8080/
+services:
+  searx:
+    image: registry.lazycat.cloud/mxuexxmy/searx/searx:3cbab9cdb977c410
+    binds:
+      - /lzcapp/var/searx:/etc/searx
